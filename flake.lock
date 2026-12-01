@@ -11,17 +11,18 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796158223,
-        "narHash": "sha256-2ie99wUDye5RBFqe+o6NniArTdZwO+hRuD58VPhEx8s=",
-        "ref": "14379157fad19bbee8ac67abcef971f221f95664",
-        "rev": "14379157fad19bbee8ac67abcef971f221f95664",
-        "revCount": 99,
+        "lastModified": 1796159330,
+        "narHash": "sha256-B+aZYBLOTVEu1u7EQkC24kEFI9GCxBxRJ6BUgljwH6o=",
+        "ref": "main",
+        "rev": "5fb7f5535e5dfb28b48ed4769596586a470a7135",
+        "revCount": 100,
         "type": "git",
-        "url": "file:///home/vivien/Projects/advent-of-utils"
+        "url": "https://codeberg.org/Itron-al-Lenn/Advent-of-Utils"
       },
       "original": {
+        "ref": "main",
         "type": "git",
-        "url": "file:///home/vivien/Projects/advent-of-utils"
+        "url": "https://codeberg.org/Itron-al-Lenn/Advent-of-Utils"
       }
     },
     "crane": {

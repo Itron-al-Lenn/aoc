@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     advent-of-utils = {
-      url = "git+file:///home/vivien/Projects/advent-of-utils";
+      url = "git+https://codeberg.org/Itron-al-Lenn/Advent-of-Utils?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

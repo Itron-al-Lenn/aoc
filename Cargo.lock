@@ -27,6 +27,8 @@ checksum = "512761e0bb2578dd7380c6baaa0f4ce03e84f95e960231d1dec8bf4d7d6e2627"
 [[package]]
 name = "advent-of-utils"
 version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1f446fa0add89ae97e287f70a264ad0c2887058a13e329c32c59ce5df9dbe926"
 dependencies = [
  "advent-of-utils-macros",
 ]
@@ -34,6 +36,8 @@ dependencies = [
 [[package]]
 name = "advent-of-utils-macros"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "052cfe4bccff52bebcc9302bfa62955111762da40d5a36478d6ed483b15bd1f6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -235,7 +239,7 @@ dependencies = [
  "bitflags",
  "cexpr",
  "clang-sys",
- "itertools 0.12.1",
+ "itertools 0.13.0",
  "log",
  "prettyplease",
  "proc-macro2",
