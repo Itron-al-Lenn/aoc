@@ -1,0 +1,5 @@
+My advent of code solutions using my own [[https://codeberg.org/Itron-al-Lenn/Advent-of-Utils][Advent-of-Utils]] harness/library.
+
+* Disclaimer
+This repo will NOT work without modification on your system. It links to my local copy of Advent-of-Utils.
+You either have to clone it locally to your system or change the Nix flake input/root Cargo.toml file.

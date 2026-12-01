@@ -1,0 +1,20 @@
+[package]
+name = "aoc2024"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ab_glyph = "0.2.29"
+advent-of-utils.workspace = true
+lib.workspace = true
+image = "0.25.5"
+imageproc = "0.25.0"
+regex = "1.11.1"
+text_io = "0.1.12"
+rayon = "1.10.0"
+itertools = "0.13.0"
+grid = "0.15.0"
+petgraph = "0.6.5"

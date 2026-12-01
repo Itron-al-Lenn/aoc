@@ -1,0 +1,7 @@
+[workspace]
+members = ["aoc2021", "aoc2022", "aoc2024", "aoc2025", "aoc2026", "lib"]
+resolver = "2"
+
+[workspace.dependencies]
+advent-of-utils = { path = "../advent-of-utils" }
+lib = { path = "./lib/" }
