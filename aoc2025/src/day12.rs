@@ -1,11 +1,11 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_empty_line;
+use lib::parser::Parse;
 
 pub struct Day12;
 
 impl Solution for Day12 {
     fn part1(&self, input: String) -> AocOption {
-        let blocks = by_line_and_empty_line(input);
+        let blocks = input.by_block().by_line();
 
         let shapes: Vec<usize> = blocks
             .iter()

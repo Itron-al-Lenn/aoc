@@ -1,13 +1,13 @@
 use advent_of_utils::{AocOption, Solution};
 use itertools::Itertools;
 #[allow(unused_imports)]
-use lib::parser::by_line;
+use lib::parser::Parse;
 
 pub struct Day01;
 
 impl Solution for Day01 {
     fn part1(&self, input: String) -> AocOption {
-        let input = by_line(input);
+        let input = input.by_line();
         let mut previous = usize::MAX;
         let mut count = 0;
         for n in input {
@@ -21,7 +21,7 @@ impl Solution for Day01 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let input = by_line(input)
+        let input = input.by_line()
             .into_iter()
             .map(|s| s.parse::<usize>().expect("Not a num"));
         let mut previous = usize::MAX;

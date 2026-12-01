@@ -1,11 +1,11 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_empty_line;
+use lib::parser::Parse;
 
 pub struct Day05;
 
 impl Solution for Day05 {
     fn part1(&self, input: String) -> AocOption {
-        let inputs = by_line_and_empty_line(input);
+        let inputs = input.by_block().by_line();
         let mut ranges = inputs[0]
             .iter()
             .map(|s| -> (i64, i64) {
@@ -39,7 +39,7 @@ impl Solution for Day05 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let inputs = by_line_and_empty_line(input);
+        let inputs = input.by_block().by_line();
         let mut ranges = inputs[0]
             .iter()
             .map(|s| -> (i64, i64) {

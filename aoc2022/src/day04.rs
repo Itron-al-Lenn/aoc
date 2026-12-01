@@ -1,12 +1,12 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line;
+use lib::parser::Parse;
 
 #[derive(Clone)]
 pub struct Day04;
 
 impl Solution for Day04 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let pairs = parsed_input.iter().map(|line| -> [[i32; 2]; 2] {
             std::array::from_fn(|i| {
                 std::array::from_fn(|j| {
@@ -35,7 +35,7 @@ impl Solution for Day04 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let pairs = parsed_input.iter().map(|line| -> [[i32; 2]; 2] {
             std::array::from_fn(|i| {
                 std::array::from_fn(|j| {

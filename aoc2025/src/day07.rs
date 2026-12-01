@@ -4,13 +4,13 @@ use std::{
 };
 
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_char;
+use lib::parser::Parse;
 
 pub struct Day07;
 
 impl Solution for Day07 {
     fn part1(&self, input: String) -> AocOption {
-        let map = by_line_and_char(input);
+        let map = input.by_line().by_char();
         let start_x = map[0]
             .iter()
             .position(|c| *c == 'S')
@@ -20,7 +20,7 @@ impl Solution for Day07 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let map = by_line_and_char(input);
+        let map = input.by_line().by_char();
         let start_x = map[0]
             .iter()
             .position(|c| *c == 'S')

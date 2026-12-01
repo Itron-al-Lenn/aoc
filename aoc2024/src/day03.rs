@@ -1,5 +1,5 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line;
+use lib::parser::Parse;
 use regex::Regex;
 
 pub struct Day03;
@@ -7,7 +7,7 @@ pub struct Day03;
 impl Solution for Day03 {
     fn part1(&self, input: String) -> AocOption {
         let mult_re = Regex::new(r"mul\(([0-9]+),([0-9]+)\)").unwrap();
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
 
         let mut result = vec![];
         for line in parsed_input {
@@ -23,7 +23,7 @@ impl Solution for Day03 {
     fn part2(&self, input: String) -> AocOption {
         let mult_re = Regex::new(r"mul\([0-9]+,[0-9]+\)|do\(\)|don\'t\(\)").unwrap();
         let num_pattern = Regex::new(r"([0-9]+),([0-9]+)").unwrap();
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
 
         let mut result = vec![];
         let mut enabled = true;

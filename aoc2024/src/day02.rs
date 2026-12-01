@@ -1,17 +1,17 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_word_as_int;
+use lib::parser::Parse;
 
 pub struct Day02;
 
 impl Solution for Day02 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_word_as_int(input);
+        let parsed_input = input.by_line().by_word().as_int();
         let filtered_input = parsed_input.iter().filter(|v| safe(v));
         filtered_input.count().try_into().unwrap_or(-1).into()
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_word_as_int(input);
+        let parsed_input = input.by_line().by_word().as_int();
         let errors = parsed_input.iter().filter(|v| skip_one(v));
         errors.count().try_into().unwrap_or(-1).into()
     }

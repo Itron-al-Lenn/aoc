@@ -1,12 +1,12 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_char_as_int;
+use lib::parser::Parse;
 
 #[derive(Clone)]
 pub struct Day08;
 
 impl Solution for Day08 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_char_as_int(input);
+        let parsed_input = input.by_line().as_digits();
         let mut pair_grid: Vec<Vec<(bool, i64)>> = parsed_input
             .iter()
             .map(|c| -> Vec<(bool, i64)> {
@@ -30,7 +30,7 @@ impl Solution for Day08 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_char_as_int(input);
+        let parsed_input = input.by_line().as_digits();
         let mut pair_grid: Vec<Vec<(i64, i64)>> = parsed_input
             .iter()
             .map(|c| -> Vec<(i64, i64)> {

@@ -1,13 +1,13 @@
 use std::collections::{HashMap, HashSet};
 
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_empty_line;
+use lib::parser::Parse;
 
 pub struct Day05;
 
 impl Solution for Day05 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input: Vec<Vec<String>> = by_line_and_empty_line(input);
+        let parsed_input: Vec<Vec<String>> = input.by_block().by_line();
         let mut rules: HashMap<i32, HashSet<i32>> = HashMap::new();
         for rule in parsed_input[0].iter() {
             let mut line = rule.split('|').map(|v| -> i32 { v.parse().unwrap() });
@@ -37,7 +37,7 @@ impl Solution for Day05 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input: Vec<Vec<String>> = by_line_and_empty_line(input);
+        let parsed_input: Vec<Vec<String>> = input.by_block().by_line();
         let mut rules: HashMap<i32, HashSet<i32>> = HashMap::new();
         for rule in parsed_input[0].iter() {
             let mut line = rule.split('|').map(|v| -> i32 { v.parse().unwrap() });

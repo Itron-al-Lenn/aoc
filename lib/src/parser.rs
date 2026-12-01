@@ -1,50 +1,71 @@
-pub fn by_line(input: String) -> Vec<String> {
-    input.lines().map(String::from).collect()
-}
+use std::{fmt::Debug, str::FromStr};
 
-pub fn by_line_and_empty_line(input: String) -> Vec<Vec<String>> {
-    input
-        .split("\n\n")
-        .map(|lines| lines.lines().map(String::from).collect())
-        .collect()
-}
+pub trait Parse: Sized {
+    type Map<T>;
 
-pub fn by_char(input: String) -> Vec<char> {
-    input.chars().collect()
-}
+    fn map_leaves<T>(&self, f: &mut impl FnMut(&str) -> T) -> Self::Map<T>;
 
-pub fn by_line_and_char(input: String) -> Vec<Vec<char>> {
-    input
-        .lines()
-        .map(|line| -> Vec<char> { line.chars().collect() })
-        .collect()
-}
+    fn by_line(&self) -> Self::Map<Vec<String>> {
+        self.map_leaves(&mut |s| s.lines().map(String::from).collect())
+    }
 
-pub fn by_line_and_char_as_int(input: String) -> Vec<Vec<i64>> {
-    input
-        .lines()
-        .map(|line| -> Vec<i64> {
-            line.chars()
-                .filter_map(|c| c.to_digit(10).and_then(|u| u.try_into().ok()))
+    fn by_block(&self) -> Self::Map<Vec<String>> {
+        self.map_leaves(&mut |s| s.split("\n\n").map(String::from).collect())
+    }
+
+    fn by_char(&self) -> Self::Map<Vec<char>> {
+        self.map_leaves(&mut |s| s.chars().collect())
+    }
+
+    fn by_word(&self) -> Self::Map<Vec<String>> {
+        self.map_leaves(&mut |s| s.split_whitespace().map(String::from).collect())
+    }
+
+    fn parse_as<F: FromStr>(&self) -> Self::Map<F>
+    where
+        F::Err: Debug,
+    {
+        self.map_leaves(&mut |s| {
+            s.trim()
+                .parse()
+                .unwrap_or_else(|e| panic!("Cannot parse {s:?}: {e:?}"))
+        })
+    }
+
+    fn as_int(&self) -> Self::Map<i64> {
+        self.parse_as()
+    }
+
+    fn as_digits(&self) -> Self::Map<Vec<i64>> {
+        self.map_leaves(&mut |s| {
+            s.chars()
+                .filter_map(|c| c.to_digit(10))
+                .map(i64::from)
                 .collect()
         })
-        .collect()
+    }
 }
 
-pub fn by_line_and_word(input: String) -> Vec<Vec<String>> {
-    input
-        .lines()
-        .map(|line| -> Vec<String> { line.split_whitespace().map(|s| s.to_string()).collect() })
-        .collect()
+impl Parse for String {
+    type Map<T> = T;
+
+    fn map_leaves<T>(&self, f: &mut impl FnMut(&str) -> T) -> Self::Map<T> {
+        f(self)
+    }
 }
 
-pub fn by_line_and_word_as_int(input: String) -> Vec<Vec<i64>> {
-    input
-        .lines()
-        .map(|line| -> Vec<i64> {
-            line.split_whitespace()
-                .filter_map(|s| s.parse::<i64>().ok())
-                .collect()
-        })
-        .collect()
+impl Parse for &str {
+    type Map<T> = T;
+
+    fn map_leaves<T>(&self, f: &mut impl FnMut(&str) -> T) -> Self::Map<T> {
+        f(self)
+    }
+}
+
+impl<T: Parse> Parse for Vec<T> {
+    type Map<U> = Vec<T::Map<U>>;
+
+    fn map_leaves<U>(&self, f: &mut impl FnMut(&str) -> U) -> Self::Map<U> {
+        self.iter().map(|t| t.map_leaves(&mut *f)).collect()
+    }
 }

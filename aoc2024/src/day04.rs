@@ -1,21 +1,19 @@
 use std::collections::HashSet;
 
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line;
+use lib::parser::Parse;
 
 pub struct Day04;
 
 impl Solution for Day04 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input: Vec<Vec<char>> =
-            by_line(input).iter().map(|s| s.chars().collect()).collect();
+        let parsed_input: Vec<Vec<char>> = input.by_line().by_char();
         let result = find_word(parsed_input, "XMAS".to_string());
         result.len().into()
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input: Vec<Vec<char>> =
-            by_line(input).iter().map(|s| s.chars().collect()).collect();
+        let parsed_input: Vec<Vec<char>> = input.by_line().by_char();
         let result = find_cross(parsed_input);
         result.len().into()
     }

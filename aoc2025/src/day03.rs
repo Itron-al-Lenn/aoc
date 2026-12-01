@@ -1,11 +1,13 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_char_as_int;
+use lib::parser::Parse;
 
 pub struct Day03;
 
 impl Solution for Day03 {
     fn part1(&self, input: String) -> AocOption {
-        by_line_and_char_as_int(input)
+        input
+            .by_line()
+            .as_digits()
             .into_iter()
             .map(|v| get_joltage::<2>(v))
             .sum::<i64>()
@@ -13,7 +15,9 @@ impl Solution for Day03 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        by_line_and_char_as_int(input)
+        input
+            .by_line()
+            .as_digits()
             .into_iter()
             .map(|v| get_joltage::<12>(v))
             .sum::<i64>()

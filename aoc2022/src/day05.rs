@@ -1,12 +1,12 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line_and_empty_line;
+use lib::parser::Parse;
 
 #[derive(Clone)]
 pub struct Day05;
 
 impl Solution for Day05 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_empty_line(input);
+        let parsed_input = input.by_block().by_line();
         let mut boxes: Vec<Vec<char>> = (0..=9)
             .map(|i| {
                 parsed_input[0]
@@ -48,7 +48,7 @@ impl Solution for Day05 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line_and_empty_line(input);
+        let parsed_input = input.by_block().by_line();
         let mut boxes: Vec<Vec<char>> = (0..=9)
             .map(|i| {
                 parsed_input[0]

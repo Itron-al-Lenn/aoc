@@ -1,11 +1,11 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::{by_line_and_char, by_line_and_word};
+use lib::parser::Parse;
 
 pub struct Day06;
 
 impl Solution for Day06 {
     fn part1(&self, input: String) -> AocOption {
-        let mut input = by_line_and_word(input);
+        let mut input = input.by_line().by_word();
         let operators = input.pop().unwrap();
         let input: Vec<Vec<i64>> = input
             .into_iter()
@@ -38,7 +38,7 @@ impl Solution for Day06 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let mut input = by_line_and_char(input);
+        let mut input = input.by_line().by_char();
         let operators_raw = input.pop().unwrap();
         let mut operators: Vec<char> = Vec::new();
         let mut operands: Vec<Vec<i64>> = Vec::new();

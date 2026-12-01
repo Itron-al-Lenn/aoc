@@ -1,12 +1,12 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::{by_line, by_line_and_empty_line};
+use lib::parser::Parse;
 
 #[derive(Clone)]
 pub struct Day01;
 
 impl Solution for Day01 {
     fn part1(&self, input: String) -> AocOption {
-        by_line_and_empty_line(input)
+        input.by_block().by_line()
             .iter()
             .map(|group| {
                 group
@@ -20,7 +20,7 @@ impl Solution for Day01 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let mut result = [0; 3];
         let mut count = 0;
         for line in parsed_input {

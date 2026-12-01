@@ -1,14 +1,14 @@
 use std::collections::HashSet;
 
 use advent_of_utils::{AocOption, Solution};
-use lib::{geo::Vector, parser::by_line};
+use lib::{geo::Vector, parser::Parse};
 
 #[derive(Clone)]
 pub struct Day09;
 
 impl Solution for Day09 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let mut visited_cells: HashSet<Vector> = [Vector::new(0, 0)].into();
         let mut rope = Rope::default();
         for ins in parsed_input {
@@ -18,7 +18,7 @@ impl Solution for Day09 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let mut visited_cells: HashSet<Vector> = [Vector::new(0, 0)].into();
         let mut rope = LongRope::default();
         for ins in parsed_input {

@@ -1,20 +1,20 @@
 use std::collections::HashMap;
 
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line;
+use lib::parser::Parse;
 
 #[derive(Clone)]
 pub struct Day07;
 
 impl Solution for Day07 {
     fn part1(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let arena = parse_commands_day7(parsed_input);
         arena.get_solution_day1().into()
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let parsed_input = by_line(input);
+        let parsed_input = input.by_line();
         let arena = parse_commands_day7(parsed_input);
         arena.get_solution_day2().into()
     }

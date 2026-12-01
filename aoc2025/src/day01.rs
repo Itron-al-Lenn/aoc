@@ -1,11 +1,12 @@
 use advent_of_utils::{AocOption, Solution};
-use lib::parser::by_line;
+use lib::parser::Parse;
 
 pub struct Day01;
 
 impl Solution for Day01 {
     fn part1(&self, input: String) -> AocOption {
-        let instructions = by_line(input)
+        let instructions = input
+            .by_line()
             .into_iter()
             .map(|input| match input.split_at(1) {
                 ("L", offset) => (true, offset.parse::<i64>().unwrap()),
@@ -26,7 +27,8 @@ impl Solution for Day01 {
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let instructions = by_line(input)
+        let instructions = input
+            .by_line()
             .into_iter()
             .map(|input| match input.split_at(1) {
                 ("L", offset) => (true, offset.parse::<i64>().unwrap()),
