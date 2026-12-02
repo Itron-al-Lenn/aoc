@@ -5,54 +5,57 @@ pub struct Day02;
 
 impl Solution for Day02 {
     fn part1(&self, input: String) -> AocOption {
-        let program = input.trim().by_char().into_iter();
-        let mut current = 'r';
-        let mut total_steps = 0;
-        for next in program {
-            total_steps += distance(current, next);
-            current = next;
-        }
-        AocOption::Int(total_steps)
+        let program = input.trim().bytes();
+        AocOption::Int(run(program))
     }
 
     fn part2(&self, input: String) -> AocOption {
-        let mut program = input.trim().by_char();
+        let mut program = input.trim().by_byte();
         program.sort_by_key(|a| sort_order(*a));
-        let mut current = 'r';
-        let mut total_steps = 0;
-        for next in program {
-            total_steps += distance(current, next);
+        AocOption::Int(run(program.into_iter()))
+    }
+}
+
+#[inline]
+fn run(program: impl Iterator<Item = u8>) -> i64 {
+    let mut current = b'r';
+    program
+        .map(|next| -> i64 {
+            let steps = distance(current, next);
             current = next;
-        }
-        AocOption::Int(total_steps)
-    }
+            steps
+        })
+        .sum()
 }
 
-fn sort_order(c: char) -> usize {
+#[inline]
+fn sort_order(c: u8) -> usize {
     match c {
-        'r' => 0,
-        'v' => 1,
-        'b' => 2,
-        'g' => 3,
-        'y' => 4,
-        'o' => 5,
+        b'r' => 0,
+        b'v' => 1,
+        b'b' => 2,
+        b'g' => 3,
+        b'y' => 4,
+        b'o' => 5,
         c => panic!("{c}"),
     }
 }
 
-fn index(c: char) -> i64 {
+#[inline]
+fn index(c: u8) -> i64 {
     match c {
-        'r' => 0,
-        'o' => 1,
-        'y' => 2,
-        'g' => 3,
-        'b' => 4,
-        'v' => 5,
+        b'r' => 0,
+        b'o' => 1,
+        b'y' => 2,
+        b'g' => 3,
+        b'b' => 4,
+        b'v' => 5,
         c => panic!("{c}"),
     }
 }
 
-fn distance(current: char, next: char) -> i64 {
+#[inline]
+fn distance(current: u8, next: u8) -> i64 {
     let current_index = index(current);
     let next_index = index(next);
     if next_index > current_index {

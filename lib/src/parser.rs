@@ -17,6 +17,10 @@ pub trait Parse: Sized {
         self.map_leaves(&mut |s| s.chars().collect())
     }
 
+    fn by_byte(&self) -> Self::Map<Vec<u8>> {
+        self.map_leaves(&mut |s| s.bytes().collect())
+    }
+
     fn by_word(&self) -> Self::Map<Vec<String>> {
         self.map_leaves(&mut |s| s.split_whitespace().map(String::from).collect())
     }
