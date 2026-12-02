@@ -1,0 +1,13 @@
+[package]
+name = "binary"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "day2026_1"
+
+[[bin]]
+name = "day2026_2"
+
+[dependencies]
+itertools = "0.15.0"
