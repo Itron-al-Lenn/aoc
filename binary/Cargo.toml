@@ -10,4 +10,3 @@ name = "day2026_1"
 name = "day2026_2"
 
 [dependencies]
-itertools = "0.15.0"
